@@ -1,0 +1,80 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vanessa Leads Dashboard</title>
+  <link rel="stylesheet" href="/public/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Vanessa — Acquisitions Leads</h1>
+    <div class="actions">
+      <form id="callForm">
+        <input id="to" name="to" type="tel" placeholder="E.164 phone (e.g. +15551234567)" />
+        <button type="submit">Start Outbound Call</button>
+      </form>
+      <button id="refresh">Refresh</button>
+    </div>
+  </header>
+
+  <main>
+    <table>
+      <thead>
+        <tr>
+          <th>When</th>
+          <th>From</th>
+          <th>To</th>
+          <th>Intent</th>
+          <th>Price</th>
+          <th>Timing</th>
+          <th>Condition</th>
+          <th>Call SID</th>
+        </tr>
+      </thead>
+      <tbody id="leads"></tbody>
+    </table>
+  </main>
+
+  <script>
+    async function fetchLeads() {
+      const res = await fetch('/api/leads');
+      const data = await res.json();
+      const tbody = document.getElementById('leads');
+      tbody.innerHTML = '';
+      data.forEach(lead => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${new Date(lead.createdAt).toLocaleString()}</td>
+          <td>${lead.from || ''}</td>
+          <td>${lead.to || ''}</td>
+          <td>${lead.intent || ''}</td>
+          <td>${lead.price || lead.price_guess || ''}</td>
+          <td>${lead.timing || ''}</td>
+          <td>${lead.condition || ''}</td>
+          <td class="mono">${lead.callSid || lead.id}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById('refresh').addEventListener('click', fetchLeads);
+    fetchLeads();
+
+    document.getElementById('callForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const to = document.getElementById('to').value.trim();
+      if (!to) return;
+      const res = await fetch('/twilio/call', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ to }) });
+      if (res.ok) {
+        alert('Outbound call initiated');
+      } else {
+        const j = await res.json().catch(() => ({}));
+        alert('Failed to start call: ' + (j.error || res.status));
+      }
+    });
+  </script>
+</body>
+</html>
+
+

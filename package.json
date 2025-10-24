@@ -1,0 +1,25 @@
+{
+  "name": "amaretto",
+  "version": "1.0.0",
+  "description": "",
+  "keywords": [],
+  "license": "ISC",
+  "author": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon server/index.js",
+    "start": "node server/index.js",
+    "call": "node -e \"(async()=>{const fetch=await import('node-fetch').then(m=>m.default).catch(()=>null); if(!fetch){console.log('Use dashboard to start calls.');process.exit(0)} const to=process.env.TO; await fetch(process.env.BASE_URL+'/twilio/call',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to})});})();\""
+  },
+  "dependencies": {
+    "body-parser": "^2.2.0",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "openai": "^6.3.0",
+    "twilio": "^5.10.2",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}

@@ -1,0 +1,16 @@
+* { box-sizing: border-box; }
+body { font-family: -apple-system, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif; margin: 0; color: #0f172a; background: #f8fafc; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; background: white; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 1000; }
+h1 { font-size: 20px; margin: 0; }
+.actions { display: flex; gap: 12px; align-items: center; }
+input[type="tel"] { padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; min-width: 280px; }
+button { padding: 8px 12px; border: 1px solid #0ea5e9; background: #0ea5e9; color: white; border-radius: 8px; cursor: pointer; }
+button#refresh { background: #475569; border-color: #475569; }
+main { padding: 16px 24px; }
+table { width: 100%; border-collapse: collapse; background: white; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; }
+thead { background: #f1f5f9; }
+th, td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; text-align: left; font-size: 14px; }
+tbody tr:hover { background: #f8fafc; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 12px; }
+
+
